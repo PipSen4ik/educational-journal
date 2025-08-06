@@ -1,0 +1,142 @@
+-----------------------The main schedule by groups-----------------------
+SELECT 
+    `Schedules`.`Date`,
+    `Weekday`.`Day of the week`,
+    `Parity of the week`.`Parity`,
+    `Lessons and calls`.`Lesson number`,
+    `Groups`.`Group`,
+    `Disciplines`.`Discipline`,
+    `Audiences`.`Audience`,
+    CONCAT_WS(' ',
+            `Employees`.`Surname`,
+            `Employees`.`Name`,
+            `Employees`.`Patronymic`) AS 'Teacher'
+FROM
+    `Schedules`
+        INNER JOIN
+    `Weekday` ON `Schedules`.`Day of the week` = `Weekday`.`idWeekday`
+        INNER JOIN
+    `Parity of the week` ON `Schedules`.`Parity of the week` = `Parity of the week`.`idParity of the week`
+        INNER JOIN
+    `Lessons and calls` ON `Schedules`.`Lesson` = `Lessons and calls`.`idLessons and calls`
+        INNER JOIN
+    `Groups` ON `Schedules`.`Group` = `Groups`.`idGroups`
+        INNER JOIN
+    `Disciplines` ON `Schedules`.`Discipline` = `Disciplines`.`idDisciplines`
+        INNER JOIN
+    `Audiences` ON `Schedules`.`Audience` = `Audiences`.`idAudiences`
+        INNER JOIN
+    `Employees` ON `Schedules`.`Teacher` = `Employees`.`idEmployees`
+WHERE
+    (`Groups`.`Group` = '28-3')
+        AND (`Schedules`.`Main` = 1);
+		
+-----------------------The main schedule by the current date-----------------------
+SELECT 
+    `Schedules`.`Date`,
+    `Weekday`.`Day of the week`,
+    `Parity of the week`.`Parity`,
+    `Lessons and calls`.`Lesson number`,
+    `Groups`.`Group`,
+    `Disciplines`.`Discipline`,
+    `Audiences`.`Audience`,
+    CONCAT_WS(' ',
+            `Employees`.`Surname`,
+            `Employees`.`Name`,
+            `Employees`.`Patronymic`) AS 'Teacher'
+FROM
+    `Schedules`
+        INNER JOIN
+    `Weekday` ON `Schedules`.`Day of the week` = `Weekday`.`idWeekday`
+        INNER JOIN
+    `Parity of the week` ON `Schedules`.`Parity of the week` = `Parity of the week`.`idParity of the week`
+        INNER JOIN
+    `Lessons and calls` ON `Schedules`.`Lesson` = `Lessons and calls`.`idLessons and calls`
+        INNER JOIN
+    `Groups` ON `Schedules`.`Group` = `Groups`.`idGroups`
+        INNER JOIN
+    `Disciplines` ON `Schedules`.`Discipline` = `Disciplines`.`idDisciplines`
+        INNER JOIN
+    `Audiences` ON `Schedules`.`Audience` = `Audiences`.`idAudiences`
+        INNER JOIN
+    `Employees` ON `Schedules`.`Teacher` = `Employees`.`idEmployees`
+WHERE
+    (`Schedules`.`Date` = (SELECT 
+            MAX(`Schedules`.`Date`) AS 'Date'
+        FROM
+            Schedules));
+			
+-----------------------The main schedule according to the current date for the teacher-----------------------
+SELECT 
+    `Schedules`.`Date`,
+    `Weekday`.`Day of the week`,
+    `Parity of the week`.`Parity`,
+    `Lessons and calls`.`Lesson number`,
+    `Groups`.`Group`,
+    `Disciplines`.`Discipline`,
+    `Audiences`.`Audience`,
+    CONCAT_WS(' ',
+            `Employees`.`Surname`,
+            `Employees`.`Name`,
+            `Employees`.`Patronymic`) AS 'Teacher'
+FROM
+    `Schedules`
+        INNER JOIN
+    `Weekday` ON `Schedules`.`Day of the week` = `Weekday`.`idWeekday`
+        INNER JOIN
+    `Parity of the week` ON `Schedules`.`Parity of the week` = `Parity of the week`.`idParity of the week`
+        INNER JOIN
+    `Lessons and calls` ON `Schedules`.`Lesson` = `Lessons and calls`.`idLessons and calls`
+        INNER JOIN
+    `Groups` ON `Schedules`.`Group` = `Groups`.`idGroups`
+        INNER JOIN
+    `Disciplines` ON `Schedules`.`Discipline` = `Disciplines`.`idDisciplines`
+        INNER JOIN
+    `Audiences` ON `Schedules`.`Audience` = `Audiences`.`idAudiences`
+        INNER JOIN
+    `Employees` ON `Schedules`.`Teacher` = `Employees`.`idEmployees`
+WHERE
+    (`Schedules`.`Date` = (SELECT 
+            MAX(`Schedules`.`Date`) AS 'Date'
+        FROM
+            Schedules))
+        AND (CONCAT_WS(' ',
+            `Employees`.`Surname`,
+            `Employees`.`Name`,
+            `Employees`.`Patronymic`) = 'Самотохин Михаил Глебович');
+
+-----------------------The main schedule according to the current date for the group-----------------------			
+SELECT 
+    `Schedules`.`Date`,
+    `Weekday`.`Day of the week`,
+    `Parity of the week`.`Parity`,
+    `Lessons and calls`.`Lesson number`,
+    `Groups`.`Group`,
+    `Disciplines`.`Discipline`,
+    `Audiences`.`Audience`,
+    CONCAT_WS(' ',
+            `Employees`.`Surname`,
+            `Employees`.`Name`,
+            `Employees`.`Patronymic`) AS 'Teacher'
+FROM
+    `Schedules`
+        INNER JOIN
+    `Weekday` ON `Schedules`.`Day of the week` = `Weekday`.`idWeekday`
+        INNER JOIN
+    `Parity of the week` ON `Schedules`.`Parity of the week` = `Parity of the week`.`idParity of the week`
+        INNER JOIN
+    `Lessons and calls` ON `Schedules`.`Lesson` = `Lessons and calls`.`idLessons and calls`
+        INNER JOIN
+    `Groups` ON `Schedules`.`Group` = `Groups`.`idGroups`
+        INNER JOIN
+    `Disciplines` ON `Schedules`.`Discipline` = `Disciplines`.`idDisciplines`
+        INNER JOIN
+    `Audiences` ON `Schedules`.`Audience` = `Audiences`.`idAudiences`
+        INNER JOIN
+    `Employees` ON `Schedules`.`Teacher` = `Employees`.`idEmployees`
+WHERE
+    (`Schedules`.`Date` = (SELECT 
+            MAX(`Schedules`.`Date`) AS 'Date'
+        FROM
+            Schedules))
+        AND (`Groups`.`Group` = '28-3');

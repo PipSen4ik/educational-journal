@@ -1,0 +1,18 @@
+.lessons {
+  padding: 30px 50px;
+}
+
+
+/*Media*/
+
+@media (max-width: 1023px) {
+  .lessons {
+    padding: 20px;
+  }
+}
+
+@media (max-width: 767px) {
+  .lessons {
+    padding: 10px;
+  }
+}
